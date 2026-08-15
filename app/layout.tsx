@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
-import { Poppins } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+// Poppins servida desde el repo, no desde Google. El build no toca la red.
+const poppins = localFont({
+  src: [
+    { path: './fonts/Poppins-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/Poppins-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/Poppins-600.woff2', weight: '600', style: 'normal' },
+  ],
   display: 'swap',
   variable: '--fuente',
 })
